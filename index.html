@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Offline-ready Grade 2 voice spelling game with adaptive learning and progress tracking."
+    />
+    <title>Grade 2 Voice Spelling Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Grade 2 Voice Spelling Game</p>
+        <h1>Spell what you hear</h1>
+        <p class="hero-copy">
+          Listen, type, learn, and grow. The game remembers tricky words and brings them back for
+          more practice.
+        </p>
+      </header>
+
+      <main class="game-card" aria-live="polite">
+        <section class="toolbar">
+          <button id="progressBtn" class="mini-button mini-button-progress" type="button">
+            📊 Progress
+          </button>
+          <button id="resetBtn" class="mini-button mini-button-reset" type="button">
+            Reset Progress
+          </button>
+        </section>
+
+        <section class="status-row">
+          <div class="status-pill">
+            <span class="status-label">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Attempts</span>
+            <strong id="attemptsValue">0</strong>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Correct</span>
+            <strong id="correctValue">0</strong>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Round</span>
+            <strong id="roundValue">0</strong>
+          </div>
+          <div class="status-pill">
+            <span class="status-label">Level</span>
+            <strong id="difficultyValue">Easy</strong>
+          </div>
+        </section>
+
+        <section class="prompt-zone">
+          <div class="orbital" aria-hidden="true">
+            <div class="planet planet-a"></div>
+            <div class="planet planet-b"></div>
+            <div class="planet planet-c"></div>
+          </div>
+          <p class="prompt-title">Listen to the mystery word</p>
+          <p class="prompt-subtitle">
+            If a word is tricky, it will come back later for more practice.
+          </p>
+          <button id="hearAgainBtn" class="primary-icon-button" type="button">
+            🔊 Hear Again
+          </button>
+        </section>
+
+        <section class="answer-zone">
+          <label class="input-label" for="spellingInput">Type the spelling here</label>
+          <input
+            id="spellingInput"
+            class="spelling-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Type your answer"
+            aria-describedby="messageBox"
+          />
+
+          <div class="action-row">
+            <button id="checkBtn" class="action-button action-check" type="button">
+              Check Answer
+            </button>
+            <button id="nextBtn" class="action-button action-next" type="button">
+              Next Word
+            </button>
+          </div>
+        </section>
+
+        <section id="messageBox" class="message-box message-neutral">
+          <p class="message-title">Ready to play?</p>
+          <p class="message-body">The game will say the first word automatically.</p>
+        </section>
+
+        <section class="mini-stats">
+          <div class="mini-stat">
+            <span>Session words left</span>
+            <strong id="remainingValue">30</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Current streak</span>
+            <strong id="streakValue">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Accuracy</span>
+            <strong id="accuracyValue">0%</strong>
+          </div>
+        </section>
+
+        <section id="detailsPanel" class="details-panel" hidden>
+          <h2>Word clues</h2>
+          <p><strong>Correct spelling:</strong> <span id="correctWord">-</span></p>
+          <p><strong>Meaning:</strong> <span id="meaningText">-</span></p>
+          <p><strong>Example:</strong> <span id="sentenceText">-</span></p>
+        </section>
+      </main>
+    </div>
+
+    <section id="dashboardModal" class="dashboard-modal" hidden>
+      <div class="dashboard-backdrop" id="dashboardBackdrop"></div>
+      <div class="dashboard-card" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+        <div class="dashboard-header">
+          <div>
+            <p class="eyebrow dashboard-eyebrow">Learning dashboard</p>
+            <h2 id="dashboardTitle">Progress report</h2>
+          </div>
+          <button id="closeDashboardBtn" class="mini-button mini-button-close" type="button">
+            Close
+          </button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-tile">
+            <span>Total mastered words</span>
+            <strong id="dashMastered">0</strong>
+          </div>
+          <div class="dash-tile">
+            <span>Words remaining</span>
+            <strong id="dashRemaining">300</strong>
+          </div>
+          <div class="dash-tile">
+            <span>Accuracy</span>
+            <strong id="dashAccuracy">0%</strong>
+          </div>
+          <div class="dash-tile">
+            <span>Current streak</span>
+            <strong id="dashStreak">0</strong>
+          </div>
+          <div class="dash-tile">
+            <span>Difficulty level</span>
+            <strong id="dashDifficulty">Easy</strong>
+          </div>
+          <div class="dash-tile">
+            <span>Session status</span>
+            <strong id="dashSessionStatus">In progress</strong>
+          </div>
+        </div>
+
+        <section class="dashboard-section">
+          <h3>Weak words</h3>
+          <ul id="weakWordsList" class="weak-words-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <script src="script.js"></script>
+  </body>
+</html>
